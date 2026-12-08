@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steph's Cafe</title>
+<meta name="claude:search" content="A one-page website for a takeaway cafe on Brunswick Street in Fortitude Valley, Brisbane. Visitors browse the menu, check opening hours and the address, and jump to Uber Eats, DoorDash or Instagram. Soft beige and coffee brown with a subtle vintage feel and an illustrated takeaway shopfront. A cafe landing page with menu board, hours and online ordering links.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a warm neighbourhood cafe, friendly not loud
+   IDEA the cafe's own shopfront and its handwritten menu board
+   PICTURE illustrated takeaway shopfront: striped awning, window, cups, leafy tree
+   COLOUR beige paper grounds, coffee-brown ink and bands, caramel accent, sage leaves
+   TYPE Fraunces (soft vintage serif) + Work Sans
+   LAYOUT title and order buttons over a full-width scene; menu in a paper band; visit and order in columns */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7efe2,#1f1712);
+--ink:light-dark(#2e2119,#f1e6d6);
+--soft:light-dark(#6e5e50,#bfae9a);
+--green:light-dark(#3b2a20,#dcc29c);
+--green2:#2a1e17;
+--paper:light-dark(#ece0cb,#2a2019);
+--line:light-dark(#d9c7a9,#43342a);
+--jac:light-dark(#8a5a3b,#d9a26a);
+--crema:#c99a5b}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.5vw,46px)}
+h3{font-size:24px}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Fraunces",Georgia,serif;font-size:22px;text-decoration:none;margin-right:auto}
+.logo{width:38px;height:38px;border-radius:50%;background:var(--green);color:var(--bg);box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--green);display:grid;place-items:center;font-size:20px;flex:none}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;font-weight:500;padding:10px 2px;display:inline-block}
+nav ul a:hover,nav ul a:focus-visible{text-decoration:underline;text-underline-offset:5px}
+.hero{background:var(--paper);color:var(--ink);padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{font-size:clamp(52px,8vw,96px)}
+.hero p{margin:14px 0 0;max-width:34em;color:var(--soft);font-size:17px}
+.addr{display:flex;gap:8px;align-items:flex-start;margin-top:18px;font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:999px;font-weight:600;text-decoration:none;white-space:nowrap;border:2px solid var(--green);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid var(--jac);outline-offset:3px}
+.btn.solid{background:var(--green);color:var(--bg)}
+.btn.ghost{color:var(--ink)}
+.btn svg{width:18px;height:18px;flex:none}
+.scene{margin-top:clamp(24px,4vw,40px);height:clamp(220px,32vw,380px);display:block;width:100%}
+.menu{background:var(--bg)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:28px}
+.head p{margin:0;color:var(--soft);max-width:36em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tabs button{font:inherit;font-weight:600;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--green);background:transparent;color:var(--ink);cursor:pointer}
+:root[data-theme=dark] .tabs button{border-color:#a07a58}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tabs button{border-color:#a07a58}}
+.tabs button[aria-selected=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.tabs button:focus-visible{outline:3px solid var(--jac);outline-offset:2px}
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 56px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.item b{font-weight:600;font-size:17px}
+.item .pr{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--jac)}
+.item .d{grid-column:1/-1;margin:0;color:var(--soft);font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--green);background:color-mix(in srgb,var(--green) 12%,transparent);border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:2px}
+:root[data-theme=dark] .tag{color:#e0b98a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tag{color:#e0b98a}}
+.note{margin:22px 0 0;font-size:14px;color:var(--soft)}
+.visit{background:var(--paper)}
+.visit .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px 64px;align-items:start}
+.card{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--bg)}
+.card h3{margin-bottom:12px}
+.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.hours td{padding:10px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;white-space:nowrap}
+.hours tr.today td{font-weight:600;color:var(--jac)}
+.contact{display:grid;gap:14px;margin:18px 0 0;padding:0;list-style:none}
+.contact li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start}
+.contact svg{width:22px;height:22px;color:var(--jac);margin-top:2px}
+.map{display:block;margin-top:20px;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.map svg{display:block;width:100%;height:auto}
+.order{background:#3b2a20;color:#f7efe2}
+.order .head p{color:#d9c7a9}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.link{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 16px;align-items:center;padding:22px;border-radius:18px;background:#f7efe2;color:#2e2119;text-decoration:none;transition:transform .15s}
+.link:hover{transform:translateY(-3px)}
+.link:focus-visible{outline:3px solid var(--crema);outline-offset:3px}
+.link .ic{grid-row:span 2;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:700}
+.link b{font-size:19px}
+.link small{color:#6e5e50;font-size:14px}
+footer{background:var(--green2);color:#d9c7a9;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+.visit{background:var(--paper)}
+@media(max-width:860px){.hero .top,.visit .grid{grid-template-columns:minmax(0,1fr)}.btns{justify-content:flex-start}.links{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.board{grid-template-columns:minmax(0,1fr)}nav ul{gap:0 14px}.brand{font-size:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.link{transition:none}#steam path{animation:none!important}}
+@keyframes rise{0%{opacity:0;transform:translateY(8px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-14px)}}
+#steam path{animation:rise 3.2s ease-in-out infinite;transform-box:fill-box}
+#steam path:nth-child(2){animation-delay:1s}
+#steam path:nth-child(3){animation-delay:2s}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="logo" aria-hidden="true">S</span>Steph's Cafe</a>
+    <ul>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#visit">Find us</a></li>
+      <li><a href="#order">Order online</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Steph's Cafe</h1>
+        <p>Takeaway coffee, breakfast and lunch to go, made fresh on Brunswick Street in the heart of the Valley.</p>
+        <div class="addr">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <span>Lot 217, 290 Brunswick Street, Fortitude Valley QLD</span>
+        </div>
+      </div>
+      <div class="btns">
+        <a class="btn solid" href="#menu">See the menu</a>
+        <a class="btn ghost" href="#order">Order online</a>
+      </div>
+    </div>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of the Steph's Cafe takeaway shopfront with a striped awning, a leafy tree and coffee cups in the window">
+    <defs>
+      <linearGradient id="wall" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f3e6cf"/><stop offset="1" stop-color="#e6d3b3"/></linearGradient>
+      <linearGradient id="glass" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#5a4232"/><stop offset="1" stop-color="#2e2119"/></linearGradient>
+      <pattern id="stripe" width="60" height="10" patternUnits="userSpaceOnUse"><rect width="30" height="10" fill="#f7efe2"/><rect x="30" width="30" height="10" fill="#8a5a3b"/></pattern>
+      <g id="bloom"><circle r="34" fill="#8a9066"/><circle r="22" cx="-14" cy="-10" fill="#a3a87c"/><circle r="12" cx="12" cy="8" fill="#6f7550"/></g>
+      <g id="cup"><path d="M-16 0h32l-4 30h-24z" fill="#f7efe2"/><path d="M-16 0h32l-1 7h-30z" fill="#c99a5b"/><path d="M16 8c10 0 10 14 0 14" fill="none" stroke="#f7efe2" stroke-width="4"/></g>
+    </defs>
+    <!-- far buildings -->
+    <rect x="0" y="120" width="190" height="260" fill="#dccbb0"/>
+    <rect x="1010" y="90" width="190" height="290" fill="#dccbb0"/>
+    <g fill="#cdb898"><rect x="30" y="150" width="40" height="56" rx="3"/><rect x="110" y="150" width="40" height="56" rx="3"/><rect x="1040" y="120" width="40" height="56" rx="3"/><rect x="1120" y="120" width="40" height="56" rx="3"/><rect x="1040" y="210" width="40" height="56" rx="3"/><rect x="1120" y="210" width="40" height="56" rx="3"/></g>
+    <!-- jacaranda left -->
+    <rect x="232" y="190" width="14" height="190" fill="#7a5a40"/>
+    <g id="tree"></g>
+    <!-- shop body -->
+    <rect x="330" y="60" width="600" height="320" fill="url(#wall)"/>
+    <rect x="330" y="60" width="600" height="18" fill="#d8c3a0"/>
+    <rect x="910" y="60" width="20" height="320" fill="#d2bb95"/>
+    <!-- sign -->
+    <rect x="470" y="86" width="320" height="56" rx="10" fill="#3b2a20"/>
+    <text x="630" y="124" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="32" fill="#f7efe2">Steph's Cafe</text>
+    <!-- awning -->
+    <path d="M350 160h560l-24 54H374z" fill="url(#stripe)"/>
+    <path d="M374 214h512" stroke="#6b4329" stroke-width="6"/>
+    <path d="M374 214q16 18 32 0q16 18 32 0q16 18 32 0q16 18 32 0q16 18 32 0q16 18 32 0q16 18 32 0q16 18 32 0q16 18 32 0q16 18 32 0q16 18 32 0q16 18 32 0q16 18 32 0q16 18 32 0q16 18 32 0q16 18 32 0" fill="#8a5a3b"/>
+    <!-- window + door -->
+    <rect x="378" y="244" width="340" height="136" fill="url(#glass)"/>
+    <path d="M378 244l120 0l-80 136h-40z" fill="#fff" opacity=".07"/>
+    <rect x="378" y="324" width="340" height="8" fill="#c99a5b"/>
+    <use href="#cup" x="430" y="294"/><use href="#cup" x="500" y="294"/><use href="#cup" x="570" y="294"/>
+    <g id="steam" fill="none" stroke="#f7efe2" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M426 284c-6-8 6-12 0-20"/><path d="M500 284c-6-8 6-12 0-20"/><path d="M572 284c-6-8 6-12 0-20"/></g>
+    <circle cx="660" cy="290" r="24" fill="#c99a5b"/><circle cx="660" cy="290" r="16" fill="#e6c48f"/>
+    <rect x="740" y="244" width="140" height="136" fill="#3b2a20"/>
+    <rect x="756" y="260" width="108" height="70" fill="url(#glass)"/>
+    <circle cx="858" cy="320" r="5" fill="#c99a5b"/>
+    <!-- footpath -->
+    <rect x="0" y="372" width="1200" height="8" fill="#2a1e17"/>
+    <!-- sandwich board -->
+    <path d="M960 372l26-96h44l26 96" fill="#1e1510"/>
+    <rect x="980" y="292" width="56" height="58" fill="#2a1e17"/>
+    <path d="M988 306h40M988 318h30M988 330h36" stroke="#f7efe2" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+</header>
+
+<section class="menu band" id="menu">
+  <div class="wrap">
+    <div class="head">
+      <h2>On the menu</h2>
+      <p>Coffee till close, breakfast all day and fresh bakes every morning, all packed to go.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Menu sections" id="tabs"></div>
+    <div class="board" id="board" role="tabpanel" aria-live="polite"></div>
+    <p class="note">Sample menu and prices for layout only. Steph's real menu goes here.</p>
+  </div>
+</section>
+
+<section class="visit band" id="visit">
+  <div class="wrap">
+    <div class="head"><h2>Find us</h2><p>Takeaway only: call in, grab your order and go. A short walk from Fortitude Valley station.</p></div>
+    <div class="grid">
+      <div>
+        <ul class="contact">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Lot 217, 290 Brunswick Street</b><br>Fortitude Valley QLD 4006<br><a href="https://www.google.com/maps/search/?api=1&amp;query=290+Brunswick+Street+Fortitude+Valley+QLD+4006">Open in Google Maps</a></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div>(07) 5550 1234<br><span style="color:var(--soft);font-size:14px">Sample number</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div>hello@stephscafe.example<br><span style="color:var(--soft);font-size:14px">Sample email</span></div></li>
+        </ul>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=290+Brunswick+Street+Fortitude+Valley+QLD+4006" aria-label="Open the cafe location in Google Maps">
+          <svg viewBox="0 0 560 220" aria-hidden="true">
+            <rect width="560" height="220" fill="#e6dac4"/>
+            <g fill="#d6c6a8"><rect x="20" y="20" width="150" height="70" rx="6"/><rect x="20" y="130" width="150" height="70" rx="6"/><rect x="230" y="20" width="120" height="70" rx="6"/><rect x="230" y="130" width="120" height="70" rx="6"/><rect x="410" y="20" width="130" height="70" rx="6"/><rect x="410" y="130" width="130" height="70" rx="6"/></g>
+            <path d="M0 110h560" stroke="#f7efe2" stroke-width="26"/>
+            <path d="M200 0v220M380 0v220" stroke="#f7efe2" stroke-width="18"/>
+            <text x="20" y="115" font-family="Work Sans,sans-serif" font-size="14" fill="#6e5e50">Brunswick St</text>
+            <circle cx="300" cy="92" r="16" fill="#8a5a3b"/><circle cx="300" cy="92" r="6" fill="#f7efe2"/>
+            <text x="322" y="78" font-family="Work Sans,sans-serif" font-size="14" font-weight="600" fill="#2e2119" paint-order="stroke" stroke="#e6dac4" stroke-width="4">Steph's Cafe</text>
+          </svg>
+        </a>
+      </div>
+      <div class="card">
+        <h3>Opening hours</h3>
+        <table class="hours"><tbody id="hours"></tbody></table>
+        <p class="note">Sample hours for layout only.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="order band" id="order">
+  <div class="wrap">
+    <div class="head"><h2>Order ahead</h2><p>Skip the wait with Uber Eats or DoorDash, or see what's fresh today on Instagram.</p></div>
+    <div class="links">
+      <a class="link" href="https://www.ubereats.com/" target="_blank" rel="noopener"><span class="ic" style="background:#06c167">UE</span><b>Uber Eats</b><small>Pickup or delivery</small></a>
+      <a class="link" href="https://www.doordash.com/" target="_blank" rel="noopener"><span class="ic" style="background:#eb1700">DD</span><b>DoorDash</b><small>Pickup or delivery</small></a>
+      <a class="link" href="https://www.instagram.com/" target="_blank" rel="noopener"><span class="ic" style="background:#c13584">IG</span><b>Instagram</b><small>Daily specials and news</small></a>
+    </div>
+    <p class="note" style="color:#d9c7a9">These buttons open each site's home page until Steph's own store and profile links are added.</p>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div><b style="color:#fff">Steph's Cafe</b><br>Lot 217, 290 Brunswick Street, Fortitude Valley QLD 4006</div>
+    <div>&copy; <span id="yr"></span> Steph's Cafe</div>
+  </div>
+</footer>
+
+<script>
+{
+const menu={
+  Coffee:[
+    ["Flat white","Double shot, silky milk","5.20"],
+    ["Long black","Double ristretto over hot water","4.80"],
+    ["Iced latte","Espresso, cold milk, ice","6.50"],
+    ["Chai latte","Spiced chai, steamed milk","5.50"],
+    ["Mocha","Espresso, chocolate, milk","5.80"],
+    ["Cold brew","Steeped 16 hours, served over ice","6.00"]
+  ],
+  Breakfast:[
+    ["Smashed avo","Sourdough, feta, lemon, chilli, poached egg","19.50","V"],
+    ["Big breakfast","Eggs your way, bacon, mushrooms, tomato, toast","24.00"],
+    ["Bircher bowl","Oats, apple, yoghurt, berries, toasted nuts","15.50","V"],
+    ["Brekkie roll","Bacon, egg, cheese, relish on a milk bun","13.00"],
+    ["French toast","Brioche, mascarpone, berries, maple","19.00","V"],
+    ["Eggs on toast","Poached or scrambled on sourdough","12.50","V"]
+  ],
+  Lunch:[
+    ["Chicken club","Toasted, with bacon, lettuce, aioli","17.50"],
+    ["Halloumi salad","Grains, roast pumpkin, herbs, tahini","18.50","V"],
+    ["Pulled pork burger","Slaw, pickles, chipotle mayo, chips","22.00"],
+    ["Toastie","Ham, cheese and tomato on sourdough","12.00"]
+  ],
+  Sweets:[
+    ["Banana bread","Toasted, with whipped butter","7.50","V"],
+    ["Almond croissant","Baked fresh each morning","6.50","V"],
+    ["Lemon tart","Shortcrust, lemon curd","7.00","V"],
+    ["Cookie","Choc chip, warm from the oven","4.50","V"]
+  ]
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tabs=document.getElementById('tabs'),board=document.getElementById('board');
+const cats=Object.keys(menu);
+let cur=cats[0];
+try{const s=localStorage.getItem('steph-tab');if(s&&menu[s])cur=s}catch(e){}
+const render=()=>{
+  tabs.innerHTML=cats.map(c=>`<button role="tab" id="tab-${c}" aria-selected="${c===cur}">${esc(c)}</button>`).join('');
+  board.setAttribute('aria-labelledby','tab-'+cur);
+  board.innerHTML=menu[cur].map(([n,d,p,t])=>`<div class="item"><b>${esc(n)}${t?`<span class="tag">${esc(t)}</span>`:''}</b><div class="pr">$${esc(p)}</div><p class="d">${esc(d)}</p></div>`).join('');
+};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.textContent;try{localStorage.setItem('steph-tab',cur)}catch(err){}render();document.getElementById('tab-'+cur).focus()});
+tabs.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=cats.indexOf(cur);cur=cats[(i+(e.key==='ArrowRight'?1:cats.length-1))%cats.length];render();document.getElementById('tab-'+cur).focus()});
+render();
+
+const hours=[["Monday","6:30 am – 2:30 pm"],["Tuesday","6:30 am – 2:30 pm"],["Wednesday","6:30 am – 2:30 pm"],["Thursday","6:30 am – 2:30 pm"],["Friday","6:30 am – 3:00 pm"],["Saturday","7:00 am – 2:00 pm"],["Sunday","7:30 am – 1:30 pm"]];
+const today=(new Date().getDay()+6)%7;
+document.getElementById('hours').innerHTML=hours.map(([d,h],i)=>`<tr class="${i===today?'today':''}"><td>${d}${i===today?' (today)':''}</td><td>${h}</td></tr>`).join('');
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+const tree=document.getElementById('tree');
+let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
+let g='';
+for(let i=0;i<14;i++){const x=180+r()*130,y=110+r()*110,k=.6+r()*.7;g+=`<use href="#bloom" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${k.toFixed(2)})"/>`}
+tree.innerHTML=g;
+}
+</script>
+</body>
+</html>
